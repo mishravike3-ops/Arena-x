@@ -1,0 +1,6 @@
+{
+  "name": "ELENA X",
+  "description": "Competitive esports tournament platform for Free Fire and BGMI with slot booking, match management, player wallets, and administration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

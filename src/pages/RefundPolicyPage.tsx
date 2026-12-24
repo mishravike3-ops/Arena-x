@@ -1,0 +1,68 @@
+import { Link } from 'react-router-dom';
+import { ArrowLeft, MessageCircle } from 'lucide-react';
+import { SUPPORT_PHONE_DISPLAY, SUPPORT_WHATSAPP_URL } from '../services/config';
+
+export function RefundPolicyPage() {
+  return (
+    <div className="mx-auto max-w-[820px] px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <Link
+        to="/settings"
+        className="inline-flex items-center gap-1.5 text-xs text-zinc-400 hover:text-white transition-colors"
+      >
+        <ArrowLeft className="h-3.5 w-3.5" />
+        <span>Back to Settings</span>
+      </Link>
+
+      <h1 className="mt-5 font-display text-4xl sm:text-5xl font-bold tracking-tight text-white">
+        Refund Policy
+      </h1>
+      <p className="mt-2 text-xs text-zinc-500">Last updated: December 2026</p>
+
+      <div className="mt-8 space-y-6 rounded-xl border border-white/[0.08] bg-[#111317] p-6 sm:p-8 text-sm text-zinc-300 leading-relaxed">
+        <section>
+          <h2 className="font-display text-xl font-semibold text-white">1. Eligible Refunds</h2>
+          <p className="mt-2 text-zinc-400">
+            Refunds are approved when a scheduled tournament is cancelled by ELENA X, a slot cannot be assigned after verified payment, or a duplicate payment is confirmed with a valid UTR reference number.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="font-display text-xl font-semibold text-white">2. Non-Refundable Cases</h2>
+          <p className="mt-2 text-zinc-400">
+            Entry fees are not refundable if a player misses the match start time, joins with an incorrect in-game ID, leaves after Room ID and password are released, or is disqualified for breaking fair play rules.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="font-display text-xl font-semibold text-white">3. Processing Time</h2>
+          <p className="mt-2 text-zinc-400">
+            Verified refund requests are reviewed by the admin team and processed to your original UPI account or wallet within 24–72 hours.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="font-display text-xl font-semibold text-white">4. How to Request a Refund</h2>
+          <p className="mt-2 text-zinc-400">
+            Send your registered email, tournament name, payment amount, and UTR reference number to our official support WhatsApp below.
+          </p>
+        </section>
+
+        <div className="pt-4 border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <p className="text-xs text-zinc-500">Refund &amp; Support WhatsApp</p>
+            <p className="font-mono text-sm text-white mt-0.5">{SUPPORT_PHONE_DISPLAY}</p>
+          </div>
+          <a
+            href={SUPPORT_WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg bg-[#e5b143] px-5 text-sm font-semibold text-[#090a0c] hover:bg-[#f0c15a] transition-colors"
+          >
+            <MessageCircle className="h-4 w-4" />
+            <span>Contact on WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}

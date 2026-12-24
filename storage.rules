@@ -1,0 +1,44 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        request.auth.token.email == 'rakeshmishra67899@gmail.com' &&
+        request.auth.token.email_verified == true
+      );
+    }
+
+    function isImageUnder(maxMb) {
+      return request.resource.contentType.matches('image/.*')
+        && request.resource.size <= maxMb * 1024 * 1024;
+    }
+
+    // Profile photos
+    match /avatars/{userId}/{fileName} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && request.auth.uid == userId && isImageUnder(2);
+    }
+
+    // Player payment screenshots for QR deposits
+    match /deposits/{userId}/{fileName} {
+      allow read: if isSignedIn() && (request.auth.uid == userId || isAdmin());
+      allow write: if isSignedIn() && request.auth.uid == userId && isImageUnder(3);
+    }
+
+    // Admin QR code image shown on Wallet page
+    match /payment/{fileName} {
+      allow read: if true;
+      allow write: if isAdmin() && isImageUnder(3);
+    }
+
+    // Default deny everything else
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
