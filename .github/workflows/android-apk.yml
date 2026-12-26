@@ -30,13 +30,13 @@ jobs:
           java-version: 21
 
       - name: Install web dependencies
-        run: npm install --no-audit --no-fund
+        run: npm install --legacy-peer-deps --no-audit --no-fund
 
       - name: Build web app (dist/)
         run: npm run build
 
       - name: Install Capacitor & Local Notifications
-        run: npm install --no-save @capacitor/core @capacitor/cli @capacitor/android @capacitor/local-notifications @capacitor/app
+        run: npm install --no-save --legacy-peer-deps @capacitor/core @capacitor/cli @capacitor/android @capacitor/local-notifications @capacitor/app
 
       - name: Prepare Android project
         run: |
