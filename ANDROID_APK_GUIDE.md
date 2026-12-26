@@ -24,3 +24,4 @@ AI Studio ke **GitHub** button se ye project apne GitHub repo me push kar do.
 ## Notifications Note
 - **30 Hinglish reminders** (`src/data/offlineNotifications.ts`) aur **15-min match reminders** APK ke andar `@capacitor/local-notifications` ke zariye app band hone par bhi chalte hain.
 - **Note:** Release / Play Store APK ke liye apna permanent keystore GitHub Secret me use karein (kyunki debug SHA-1 alag machines/builds par badal sakta hai).
+- **Status:** `android-config/google-services.json` updated with Android SHA-1 (`com.dostiesports.app`).
