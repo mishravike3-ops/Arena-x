@@ -1,11 +1,13 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Clock, KeyRound } from 'lucide-react';
 import type { Tournament } from '../types/domain';
 import {
   formatCurrencyCompact,
   getStatusColorClass,
   getStatusLabel,
 } from '../services/config';
+import { getMatchCountdown } from '../lib/dateUtils';
 import { AppImage } from './AppImage';
 
 interface TournamentCardProps {
@@ -13,10 +15,22 @@ interface TournamentCardProps {
 }
 
 export function TournamentCard({ tournament }: TournamentCardProps) {
+  const [nowMs, setNowMs] = useState(() => Date.now());
+
+  useEffect(() => {
+    if (tournament.status === 'completed') return;
+    const timer = window.setInterval(() => setNowMs(Date.now()), 60000);
+    return () => window.clearInterval(timer);
+  }, [tournament.status]);
+
   const slotsLeft = Math.max(0, tournament.maxSlots - tournament.bookedSlots);
   const fillPercent = tournament.maxSlots > 0
     ? Math.min(100, Math.round((tournament.bookedSlots / tournament.maxSlots) * 100))
     : 0;
+  const countdown =
+    tournament.status === 'upcoming'
+      ? getMatchCountdown(tournament.date, tournament.time, nowMs)
+      : null;
 
   return (
     <Link
@@ -31,6 +45,25 @@ export function TournamentCard({ tournament }: TournamentCardProps) {
           className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#111317] via-[#111317]/30 to-transparent" />
+
+        {(tournament.roomReleased && tournament.status !== 'completed') || countdown ? (
+          <div className="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2">
+            {countdown ? (
+              <span className="inline-flex items-center gap-1 rounded-md border border-white/[0.14] bg-[#090a0c]/85 px-2.5 py-1 text-[11px] font-mono font-medium text-zinc-100 backdrop-blur-sm tabular-nums">
+                <Clock className="h-3 w-3 text-[#e5b143]" />
+                <span>{countdown}</span>
+              </span>
+            ) : (
+              <span />
+            )}
+            {tournament.roomReleased && tournament.status !== 'completed' && (
+              <span className="inline-flex items-center gap-1 rounded-md border border-emerald-500/40 bg-[#090a0c]/85 px-2.5 py-1 text-[11px] font-medium text-emerald-300 backdrop-blur-sm">
+                <KeyRound className="h-3 w-3" />
+                <span>Room ID Out</span>
+              </span>
+            )}
+          </div>
+        ) : null}
       </div>
 
       <div className="flex flex-1 flex-col p-5">

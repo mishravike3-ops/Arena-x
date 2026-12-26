@@ -13,6 +13,8 @@ import { SignupPage } from './pages/SignupPage';
 import { AdminDashboardPage } from './pages/AdminDashboardPage';
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 import { RefundPolicyPage } from './pages/RefundPolicyPage';
+import { TermsPage } from './pages/TermsPage';
+import { ContactUsPage } from './pages/ContactUsPage';
 
 export default function App() {
   return (
@@ -32,6 +34,8 @@ export default function App() {
             <Route path="/admin" element={<AdminDashboardPage />} />
             <Route path="/privacy" element={<PrivacyPolicyPage />} />
             <Route path="/refund" element={<RefundPolicyPage />} />
+            <Route path="/terms" element={<TermsPage />} />
+            <Route path="/contact" element={<ContactUsPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Layout>

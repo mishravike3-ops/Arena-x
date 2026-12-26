@@ -1,11 +1,16 @@
+import heroArenaImg from '../assets/images/hero_esports_arena_1798018093216.jpg';
+import trophyStageImg from '../assets/images/tournament_trophy_stage_1798018096569.jpg';
+import defaultAvatarImg from '../assets/images/player_avatar_studio_1798018095713.jpg';
 import type { PaymentSettings } from '../types/domain';
 
+export const BRAND_LOGO_URL = '/assets/aistudio/IMG-20261226-WA0018_03a0342f.webp';
+
 export const ASSETS = {
-  heroArena: '/src/assets/images/hero_esports_arena_1798018093216.jpg',
+  heroArena: heroArenaImg,
   freeFireCard: '/assets/aistudio/IMG_332ba59e-d766-4cb5-83c8-77452eebd44a_522bc37d.jpg',
   bgmiCard: '/assets/aistudio/IMG_03043c93-465b-42cf-a235-d2c36ac40ec7_56f96bc5.jpg',
-  trophyStage: '/src/assets/images/tournament_trophy_stage_1798018096569.jpg',
-  defaultAvatar: '/src/assets/images/player_avatar_studio_1798018095713.jpg',
+  trophyStage: trophyStageImg,
+  defaultAvatar: defaultAvatarImg,
 } as const;
 
 export interface RoomBannerPreset {
@@ -78,6 +83,8 @@ export const ROOM_BANNER_PRESETS: RoomBannerPreset[] = [
 export const CURRENCY_SYMBOL = '₹';
 export const CURRENCY_CODE = 'INR';
 
+export const BRAND_NAME = 'Dosti Esports';
+export const SUPPORT_EMAIL = 'dostiapp3@gmail.com';
 export const SUPPORT_PHONE_DISPLAY = '+91 96657 21873';
 export const SUPPORT_WHATSAPP_URL = 'https://wa.me/919665721873';
 

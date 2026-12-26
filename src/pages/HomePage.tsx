@@ -11,7 +11,7 @@ import { AppImage } from '../components/AppImage';
 import { TournamentCard } from '../components/TournamentCard';
 
 export function HomePage() {
-  const { tournaments, loadingTournaments, currentUser, isAdmin } = usePlatform();
+  const { tournaments, loadingTournaments, currentUser, isAdmin, recentWinners } = usePlatform();
 
   const featured = tournaments.slice(0, 3);
   const upcomingMatches = tournaments
@@ -32,8 +32,8 @@ export function HomePage() {
         <div className="relative min-h-[460px] sm:min-h-[540px] flex items-end">
           <AppImage
             src={ASSETS.heroArena}
-            alt="ELENA X esports arena"
-            fallbackTitle="ELENA X"
+            alt="Dosti Esports arena"
+            fallbackTitle="Dosti Esports"
             className="absolute inset-0 h-full w-full object-cover object-center"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#090a0c] via-[#090a0c]/75 to-[#090a0c]/35" />
@@ -112,6 +112,49 @@ export function HomePage() {
                 {liveCount}
               </p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* How It Works */}
+      <section className="border-b border-white/[0.08] bg-[#090a0c]">
+        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
+          <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white">
+            How It Works
+          </h2>
+          <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-5">
+            {[
+              {
+                step: '01',
+                title: 'Add Money',
+                text: 'Pay via UPI QR and submit your UTR to credit your wallet.',
+              },
+              {
+                step: '02',
+                title: 'Book Slot & Get Room ID',
+                text: 'Join your match and get Room ID & password in My Matches.',
+              },
+              {
+                step: '03',
+                title: 'Win & Withdraw',
+                text: 'Prize money lands in Winning Balance for instant withdrawal.',
+              },
+            ].map((item) => (
+              <div
+                key={item.step}
+                className="rounded-xl border border-white/[0.08] bg-[#111317] p-5"
+              >
+                <span className="font-mono text-xs font-semibold text-[#e5b143]">
+                  {item.step}
+                </span>
+                <h3 className="mt-2 font-display text-lg font-semibold text-white">
+                  {item.title}
+                </h3>
+                <p className="mt-1 text-xs text-zinc-400 leading-relaxed">
+                  {item.text}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -262,6 +305,50 @@ export function HomePage() {
                 ))}
               </tbody>
             </table>
+          </div>
+        </section>
+      )}
+      {/* Recent Winners (only shown when real verified results exist) */}
+      {recentWinners.length > 0 && (
+        <section className="border-t border-white/[0.08] bg-[#0c0d10]">
+          <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
+              Top Winners
+            </h2>
+            <div className="mt-6 overflow-x-auto rounded-xl border border-white/[0.08] bg-[#111317]">
+              <table className="w-full min-w-[520px] text-left border-collapse">
+                <thead>
+                  <tr className="border-b border-white/[0.08] text-xs font-medium text-zinc-400">
+                    <th className="py-3.5 px-5">Player / Squad</th>
+                    <th className="py-3.5 px-4 text-right">Rank</th>
+                    <th className="py-3.5 px-4 text-right">Kills</th>
+                    <th className="py-3.5 px-5 text-right">Prize Won</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/[0.06] text-sm">
+                  {recentWinners.map((winner, index) => (
+                    <tr
+                      key={`${winner.registrationId}-${index}`}
+                      className="hover:bg-white/[0.02] transition-colors"
+                    >
+                      <td className="py-4 px-5">
+                        <p className="font-medium text-white">{winner.teamName}</p>
+                        <p className="text-xs text-zinc-500">{winner.playerName}</p>
+                      </td>
+                      <td className="py-4 px-4 text-right font-mono text-zinc-200 tabular-nums">
+                        #{winner.placement}
+                      </td>
+                      <td className="py-4 px-4 text-right font-mono text-zinc-300 tabular-nums">
+                        {winner.kills}
+                      </td>
+                      <td className="py-4 px-5 text-right font-mono font-semibold text-[#e5b143] tabular-nums">
+                        {formatCurrencyCompact(winner.prizeAmount)}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </section>
       )}

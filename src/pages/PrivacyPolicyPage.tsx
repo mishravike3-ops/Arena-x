@@ -1,16 +1,21 @@
 import { Link } from 'react-router-dom';
-import { ArrowLeft, MessageCircle } from 'lucide-react';
-import { SUPPORT_PHONE_DISPLAY, SUPPORT_WHATSAPP_URL } from '../services/config';
+import { ArrowLeft, Mail, MessageCircle } from 'lucide-react';
+import {
+  BRAND_NAME,
+  SUPPORT_EMAIL,
+  SUPPORT_PHONE_DISPLAY,
+  SUPPORT_WHATSAPP_URL,
+} from '../services/config';
 
 export function PrivacyPolicyPage() {
   return (
     <div className="mx-auto max-w-[820px] px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
       <Link
-        to="/settings"
-        className="inline-flex items-center gap-1.5 text-xs text-zinc-400 hover:text-white transition-colors"
+        to="/"
+        className="group inline-flex items-center gap-1.5 text-xs text-zinc-400 hover:text-white transition-colors"
       >
-        <ArrowLeft className="h-3.5 w-3.5" />
-        <span>Back to Settings</span>
+        <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-150 group-hover:-translate-x-0.5" />
+        <span>Back to Home</span>
       </Link>
 
       <h1 className="mt-5 font-display text-4xl sm:text-5xl font-bold tracking-tight text-white">
@@ -22,7 +27,7 @@ export function PrivacyPolicyPage() {
         <section>
           <h2 className="font-display text-xl font-semibold text-white">1. Information We Collect</h2>
           <p className="mt-2 text-zinc-400">
-            When you sign in to ELENA X, we collect your name, email address, and profile photo provided by your sign-in method. When you update your profile or join matches, we store your username, Free Fire UID, BGMI ID, phone number, match registrations, and payment reference details (UTR number and optional payment screenshot).
+            When you sign in to {BRAND_NAME}, we collect your name, email address, and profile photo provided by your sign-in method. When you update your profile or join matches, we store your username, Free Fire UID, BGMI ID, phone number, match registrations, and payment reference details (UTR number and optional payment screenshot).
           </p>
         </section>
 
@@ -48,9 +53,16 @@ export function PrivacyPolicyPage() {
         </section>
 
         <div className="pt-4 border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div>
+          <div className="space-y-1">
             <p className="text-xs text-zinc-500">Privacy &amp; Support Contact</p>
-            <p className="font-mono text-sm text-white mt-0.5">{SUPPORT_PHONE_DISPLAY}</p>
+            <a
+              href={`mailto:${SUPPORT_EMAIL}`}
+              className="inline-flex items-center gap-2 font-mono text-sm text-white hover:text-[#e5b143] transition-colors"
+            >
+              <Mail className="h-3.5 w-3.5 text-[#e5b143]" />
+              <span>{SUPPORT_EMAIL}</span>
+            </a>
+            <p className="font-mono text-xs text-zinc-400">{SUPPORT_PHONE_DISPLAY}</p>
           </div>
           <a
             href={SUPPORT_WHATSAPP_URL}

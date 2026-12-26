@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import {
   Home,
@@ -10,7 +11,13 @@ import {
   X,
 } from 'lucide-react';
 import { usePlatform } from '../context/PlatformContext';
-import { formatCurrency, SUPPORT_WHATSAPP_URL } from '../services/config';
+import {
+  BRAND_LOGO_URL,
+  BRAND_NAME,
+  formatCurrency,
+} from '../services/config';
+import { NotificationsMenu } from './NotificationsMenu';
+import { LocalNotificationRunner } from './LocalNotificationRunner';
 
 const DESKTOP_NAV = [
   { to: '/', label: 'Home' },
@@ -36,15 +43,24 @@ export function Layout({ children }: { children: React.ReactNode }) {
     ? DESKTOP_NAV
     : DESKTOP_NAV.filter((item) => item.to !== '/admin');
 
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [location.pathname]);
+
   return (
     <div className="min-h-screen flex flex-col bg-[#090a0c] text-zinc-100">
       <header className="sticky top-0 z-40 h-14 sm:h-16 border-b border-white/[0.08] bg-[#090a0c]/95 backdrop-blur-md">
-        <div className="mx-auto flex h-full max-w-[1280px] items-center justify-between gap-4 sm:gap-8 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-full max-w-[1280px] items-center justify-between gap-3 sm:gap-8 px-3 sm:px-6 lg:px-8">
           <Link
             to="/"
-            className="font-display text-2xl font-bold tracking-[0.06em] text-white whitespace-nowrap shrink-0 hover:text-[#f0c15a] transition-colors"
+            className="flex items-center gap-2 font-display text-base sm:text-xl font-bold tracking-[0.02em] text-white whitespace-nowrap shrink-0 hover:text-[#f0c15a] transition-colors"
           >
-            ELENA X
+            <img
+              src={BRAND_LOGO_URL}
+              alt={`${BRAND_NAME} logo`}
+              className="h-8 w-8 sm:h-9 sm:w-9 rounded-lg object-cover border border-white/[0.08] shrink-0"
+            />
+            <span className="hidden sm:inline">{BRAND_NAME}</span>
           </Link>
 
           <nav className="hidden md:flex items-center gap-7" aria-label="Primary navigation">
@@ -78,6 +94,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   <Wallet className="h-3.5 w-3.5" />
                   <span>{formatCurrency(wallet.availableBalance)}</span>
                 </Link>
+                <NotificationsMenu />
                 <Link
                   to="/profile"
                   className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.1] bg-[#111317] text-zinc-300 hover:text-white hover:border-white/25 transition-colors"
@@ -131,10 +148,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 Sign In
               </Link>
             )}
+            <NotificationsMenu />
             {isAdmin && (
               <Link
                 to="/admin"
-                className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#e5b143]/40 bg-[#e5b143]/10 text-[#e5b143] hover:bg-[#e5b143]/20 transition-colors"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#e5b143]/40 bg-[#e5b143]/10 text-[#e5b143] hover:bg-[#e5b143]/20 transition-colors"
                 aria-label="Admin Panel"
               >
                 <ShieldCheck className="h-[18px] w-[18px]" />
@@ -142,7 +160,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             )}
             <Link
               to="/settings"
-              className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/[0.08] bg-[#111317] text-zinc-200 hover:text-white transition-colors"
+              className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.08] bg-[#111317] text-zinc-200 hover:text-white transition-colors"
               aria-label="Settings"
             >
               <Settings className="h-[18px] w-[18px]" />
@@ -161,13 +179,20 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <footer className="border-t border-white/[0.08] bg-[#090a0c]">
           <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 py-10">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
-              <div>
-                <p className="font-display text-2xl font-bold tracking-[0.06em] text-white">
-                  ELENA X
-                </p>
-                <p className="mt-1 text-xs text-zinc-500">
-                  Free Fire &amp; BGMI Tournaments
-                </p>
+              <div className="flex items-center gap-3">
+                <img
+                  src={BRAND_LOGO_URL}
+                  alt={`${BRAND_NAME} logo`}
+                  className="h-11 w-11 rounded-lg object-cover border border-white/[0.08] shrink-0"
+                />
+                <div>
+                  <p className="font-display text-xl sm:text-2xl font-bold tracking-[0.02em] text-white">
+                    {BRAND_NAME}
+                  </p>
+                  <p className="mt-0.5 text-xs text-zinc-500">
+                    Free Fire &amp; BGMI Tournaments
+                  </p>
+                </div>
               </div>
               <nav className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-zinc-400">
                 <Link to="/tournaments" className="hover:text-white transition-colors">Tournaments</Link>
@@ -175,16 +200,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 <Link to="/wallet" className="hover:text-white transition-colors">Wallet</Link>
                 <Link to="/profile" className="hover:text-white transition-colors">Profile</Link>
                 <Link to="/settings" className="hover:text-white transition-colors">Settings</Link>
-                <Link to="/privacy" className="hover:text-white transition-colors">Privacy</Link>
+                <Link to="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
                 <Link to="/refund" className="hover:text-white transition-colors">Refund Policy</Link>
-                <a
-                  href={SUPPORT_WHATSAPP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-white transition-colors"
-                >
-                  Support
-                </a>
+                <Link to="/terms" className="hover:text-white transition-colors">Terms &amp; Conditions</Link>
+                <Link to="/contact" className="hover:text-white transition-colors">Contact Us</Link>
                 {isAdmin && (
                   <Link to="/admin" className="text-[#e5b143] hover:text-[#f0c15a] transition-colors">
                     Admin Panel
@@ -192,8 +211,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 )}
               </nav>
             </div>
-            <div className="mt-8 pt-5 border-t border-white/[0.06] text-xs text-zinc-500">
-              © {new Date().getFullYear()} ELENA X
+            <div className="mt-8 pt-5 border-t border-white/[0.06] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-zinc-500">
+              <span>© {new Date().getFullYear()} {BRAND_NAME}</span>
+              <span>18+ · Skill-based esports tournaments · Play responsibly.</span>
             </div>
           </div>
         </footer>
@@ -256,6 +276,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           ))}
         </div>
       )}
+      <LocalNotificationRunner />
     </div>
   );
 }

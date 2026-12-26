@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Copy, Lock, Calendar, KeyRound } from 'lucide-react';
+import { Copy, Lock, Calendar, KeyRound, Clock } from 'lucide-react';
 import { usePlatform } from '../context/PlatformContext';
 import { NoticeBanner } from '../components/NoticeBanner';
 import { getStatusColorClass, getStatusLabel } from '../services/config';
+import { getMatchCountdown } from '../lib/dateUtils';
 
 export function MyMatchesPage() {
   const { currentUser, registrations, tournaments, fetchRoomCredentials, notify } = usePlatform();
@@ -129,6 +130,22 @@ export function MyMatchesPage() {
                     <p className="mt-1 text-xs text-zinc-400 tabular-nums">
                       {tournament.date} · {tournament.time} · Team: {registration.teamName}
                     </p>
+                    {tab === 'upcoming' && (
+                      <div className="mt-2 flex flex-wrap items-center gap-2">
+                        {getMatchCountdown(tournament.date, tournament.time) && (
+                          <span className="inline-flex items-center gap-1 rounded-md border border-white/[0.1] bg-[#090a0c] px-2.5 py-0.5 text-[11px] font-mono text-zinc-200 tabular-nums">
+                            <Clock className="h-3 w-3 text-[#e5b143]" />
+                            <span>{getMatchCountdown(tournament.date, tournament.time)}</span>
+                          </span>
+                        )}
+                        {tournament.roomReleased && (
+                          <span className="inline-flex items-center gap-1 rounded-md border border-emerald-500/35 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300">
+                            <KeyRound className="h-3 w-3" />
+                            <span>Room ID Out</span>
+                          </span>
+                        )}
+                      </div>
+                    )}
                   </div>
 
                   {tab === 'upcoming' ? (

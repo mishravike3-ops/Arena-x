@@ -12,7 +12,11 @@ import {
 } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { usePlatform } from '../context/PlatformContext';
-import { SUPPORT_PHONE_DISPLAY, SUPPORT_WHATSAPP_URL } from '../services/config';
+import { SUPPORT_EMAIL, SUPPORT_PHONE_DISPLAY, SUPPORT_WHATSAPP_URL } from '../services/config';
+import {
+  isLocalNotifEnabled,
+  setLocalNotifEnabled,
+} from '../lib/localNotifications';
 
 function ToggleRow({
   label,
@@ -51,8 +55,10 @@ function ToggleRow({
 }
 
 export function SettingsPage() {
-  const { currentUser, isAdmin, changePassword, updatePreferences, logout } = usePlatform();
+  const { currentUser, isAdmin, changePassword, updatePreferences, logout, notify } = usePlatform();
   const navigate = useNavigate();
+
+  const [funAlertsEnabled, setFunAlertsEnabled] = useState(() => isLocalNotifEnabled());
 
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
@@ -93,6 +99,13 @@ export function SettingsPage() {
     if (currentUser) {
       await updatePreferences({ privacy: next });
     }
+  };
+
+  const handleToggleFunAlerts = () => {
+    const next = !funAlertsEnabled;
+    setFunAlertsEnabled(next);
+    setLocalNotifEnabled(next);
+    notify(next ? 'Daily gaming reminders turned on.' : 'Daily gaming reminders turned off.', 'info');
   };
 
   const handlePasswordSubmit = async (e: React.FormEvent) => {
@@ -247,6 +260,12 @@ export function SettingsPage() {
             checked={notifications.tournamentAlerts}
             onToggle={() => void handleToggleNotification('tournamentAlerts')}
           />
+          <ToggleRow
+            label="Daily Gaming Reminders"
+            description="Staggered morning-to-night gaming alerts."
+            checked={funAlertsEnabled}
+            onToggle={handleToggleFunAlerts}
+          />
         </section>
 
         <section className="rounded-xl border border-white/[0.08] bg-[#111317] p-6">
@@ -309,6 +328,28 @@ export function SettingsPage() {
               <div>
                 <p className="text-sm font-medium text-zinc-100">Refund Policy</p>
                 <p className="text-xs text-zinc-400 mt-0.5">Cancellation rules and refund process.</p>
+              </div>
+              <ChevronRight className="h-4 w-4 text-zinc-500 shrink-0" />
+            </Link>
+
+            <Link
+              to="/terms"
+              className="flex items-center justify-between gap-4 py-4 hover:text-white transition-colors"
+            >
+              <div>
+                <p className="text-sm font-medium text-zinc-100">Terms &amp; Conditions</p>
+                <p className="text-xs text-zinc-400 mt-0.5">Platform rules, wallet terms, and fair play.</p>
+              </div>
+              <ChevronRight className="h-4 w-4 text-zinc-500 shrink-0" />
+            </Link>
+
+            <Link
+              to="/contact"
+              className="flex items-center justify-between gap-4 py-4 hover:text-white transition-colors"
+            >
+              <div>
+                <p className="text-sm font-medium text-zinc-100">Contact Us</p>
+                <p className="font-mono text-xs text-zinc-400 mt-0.5">{SUPPORT_EMAIL}</p>
               </div>
               <ChevronRight className="h-4 w-4 text-zinc-500 shrink-0" />
             </Link>

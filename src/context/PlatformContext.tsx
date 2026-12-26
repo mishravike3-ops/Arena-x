@@ -75,6 +75,7 @@ interface PlatformContextValue {
   adminDeposits: DepositRecord[];
   adminWithdrawals: WithdrawalRequest[];
   matchResults: MatchResultEntry[];
+  recentWinners: MatchResultEntry[];
   toasts: ToastMessage[];
   dismissToast: (id: string) => void;
   notify: (text: string, tone?: 'info' | 'success' | 'error') => void;
@@ -252,6 +253,7 @@ export function PlatformProvider({ children }: { children: React.ReactNode }) {
   const [deposits, setDeposits] = useState<DepositRecord[]>([]);
   const [withdrawals, setWithdrawals] = useState<WithdrawalRequest[]>([]);
   const [matchResults, setMatchResults] = useState<MatchResultEntry[]>([]);
+  const [recentWinners, setRecentWinners] = useState<MatchResultEntry[]>([]);
 
   const [allPlayers, setAllPlayers] = useState<UserProfile[]>([]);
   const [allRegistrations, setAllRegistrations] = useState<TournamentRegistration[]>([]);
@@ -332,6 +334,33 @@ export function PlatformProvider({ children }: { children: React.ReactNode }) {
       setTournaments([]);
     } finally {
       setLoadingTournaments(false);
+    }
+  }, []);
+
+  const loadRecentWinners = useCallback(async () => {
+    try {
+      const snap = await getDocs(
+        query(collection(db, FIRESTORE_COLLECTIONS.matchResults), limit(30))
+      );
+      const loaded: MatchResultEntry[] = snap.docs
+        .map((docSnap) => {
+          const d = docSnap.data();
+          return {
+            registrationId: String(d.registrationId ?? docSnap.id),
+            tournamentId: String(d.tournamentId ?? ''),
+            playerName: String(d.playerName ?? ''),
+            teamName: String(d.teamName ?? ''),
+            placement: Number(d.placement ?? 1),
+            kills: Number(d.kills ?? 0),
+            prizeAmount: Number(d.prizeAmount ?? 0),
+          };
+        })
+        .filter((item) => item.prizeAmount > 0 || item.placement <= 3)
+        .sort((a, b) => b.prizeAmount - a.prizeAmount || a.placement - b.placement)
+        .slice(0, 8);
+      setRecentWinners(loaded);
+    } catch {
+      setRecentWinners([]);
     }
   }, []);
 
@@ -525,6 +554,7 @@ export function PlatformProvider({ children }: { children: React.ReactNode }) {
     void initAnalyticsSafely();
     void loadTournaments();
     void loadPaymentSettings();
+    void loadRecentWinners();
 
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
       setAuthUser(user);
@@ -545,7 +575,7 @@ export function PlatformProvider({ children }: { children: React.ReactNode }) {
     });
 
     return unsubscribe;
-  }, [ensureUserProfile, loadPaymentSettings, loadTournaments, loadUserRecords]);
+  }, [ensureUserProfile, loadPaymentSettings, loadRecentWinners, loadTournaments, loadUserRecords]);
 
   // Auth
   const signInWithEmail = async (email: string, password: string): Promise<boolean> => {
@@ -845,6 +875,15 @@ export function PlatformProvider({ children }: { children: React.ReactNode }) {
   ): Promise<boolean> => {
     if (!authUser || !currentUser) {
       notify('Please sign in first.', 'info');
+      return false;
+    }
+    const normalizedUtr = utrNumber.trim().toLowerCase();
+    const hasDuplicateUtr = deposits.some(
+      (dep) =>
+        dep.status !== 'rejected' && dep.utrNumber.trim().toLowerCase() === normalizedUtr
+    );
+    if (hasDuplicateUtr) {
+      notify('This UTR number was already submitted.', 'error');
       return false;
     }
     let screenshotUrl = '';
@@ -1218,7 +1257,7 @@ export function PlatformProvider({ children }: { children: React.ReactNode }) {
         return false;
       }
       setMatchResults((prev) => [entry, ...prev]);
-      await Promise.all([loadAdminCollections(), loadUserRecords(authUser.uid)]);
+      await Promise.all([loadAdminCollections(), loadUserRecords(authUser.uid), loadRecentWinners()]);
       notify(
         entry.prizeAmount > 0 ? 'Result saved and winning balance credited.' : 'Result saved (₹0 prize).',
         'success'
@@ -1338,7 +1377,12 @@ export function PlatformProvider({ children }: { children: React.ReactNode }) {
         );
       }
 
-      await Promise.all([loadTournaments(), loadAdminCollections(), loadUserRecords(authUser.uid)]);
+      await Promise.all([
+        loadTournaments(),
+        loadAdminCollections(),
+        loadUserRecords(authUser.uid),
+        loadRecentWinners(),
+      ]);
       notify(
         settled > 0
           ? `Match settled: ${settled} player${settled === 1 ? '' : 's'} updated and credited.`
@@ -1672,6 +1716,7 @@ export function PlatformProvider({ children }: { children: React.ReactNode }) {
       adminDeposits,
       adminWithdrawals,
       matchResults,
+      recentWinners,
       toasts,
       dismissToast,
       notify,
@@ -1716,6 +1761,7 @@ export function PlatformProvider({ children }: { children: React.ReactNode }) {
       adminDeposits,
       adminWithdrawals,
       matchResults,
+      recentWinners,
       toasts,
       dismissToast,
       notify,

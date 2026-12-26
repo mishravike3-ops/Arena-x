@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Eye, EyeOff, ArrowLeft } from 'lucide-react';
 import { usePlatform } from '../context/PlatformContext';
-import { ASSETS } from '../services/config';
+import { ASSETS, BRAND_LOGO_URL, BRAND_NAME } from '../services/config';
 import { AppImage } from '../components/AppImage';
 
 function GoogleIcon() {
@@ -85,8 +85,8 @@ export function LoginPage() {
       <div className="hidden lg:block lg:col-span-6 relative border-r border-white/[0.08] overflow-hidden">
         <AppImage
           src={ASSETS.trophyStage}
-          alt="ELENA X championship trophy"
-          fallbackTitle="ELENA X"
+          alt="Dosti Esports championship trophy"
+          fallbackTitle="Dosti Esports"
           className="h-full w-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#090a0c] via-[#090a0c]/30 to-[#090a0c]/40" />
@@ -110,7 +110,16 @@ export function LoginPage() {
             <span>Back to Home</span>
           </Link>
 
-          <h1 className="mt-6 font-display text-4xl font-bold tracking-tight text-white">
+          <div className="mt-5 flex items-center gap-2.5">
+            <img
+              src={BRAND_LOGO_URL}
+              alt={`${BRAND_NAME} logo`}
+              className="h-10 w-10 rounded-lg object-cover border border-white/[0.08]"
+            />
+            <span className="font-display text-lg font-bold text-white">{BRAND_NAME}</span>
+          </div>
+
+          <h1 className="mt-4 font-display text-4xl font-bold tracking-tight text-white">
             {forgotMode ? 'Reset Password' : 'Sign In'}
           </h1>
           <p className="mt-1.5 text-sm text-zinc-400">
@@ -229,7 +238,7 @@ export function LoginPage() {
           </form>
 
           <p className="mt-6 text-center text-sm text-zinc-400">
-            New to ELENA X?{' '}
+            New to Dosti Esports?{' '}
             <Link to="/signup" className="font-medium text-[#e5b143] hover:text-[#f0c15a]">
               Create an account
             </Link>

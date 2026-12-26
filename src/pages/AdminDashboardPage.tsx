@@ -213,6 +213,16 @@ export function AdminDashboardPage() {
         customRules.push(survivalNote.trim());
       }
 
+      let formattedTime = time.trim();
+      const time24Match = formattedTime.match(/^(\d{2}):(\d{2})$/);
+      if (time24Match) {
+        const rawHour = Number(time24Match[1]);
+        const mins = time24Match[2];
+        const meridiem = rawHour >= 12 ? 'PM' : 'AM';
+        const hour12 = rawHour % 12 || 12;
+        formattedTime = `${hour12}:${mins} ${meridiem}`;
+      }
+
       const ok = await createTournament({
         title: title.trim(),
         game,
@@ -224,7 +234,7 @@ export function AdminDashboardPage() {
         perKillPrize: perKillNum,
         maxSlots: Math.max(2, Number(maxSlots) || 48),
         date: date.trim(),
-        time: time.trim(),
+        time: formattedTime,
         region: 'India',
         bannerUrl: selectedBannerUrl || (game === 'Free Fire' ? ASSETS.freeFireCard : ASSETS.bgmiCard),
         rules: customRules,
@@ -693,22 +703,34 @@ export function AdminDashboardPage() {
                     <label htmlFor="adminDate" className="block text-xs font-medium text-zinc-300 mb-1.5">Date</label>
                     <input
                       id="adminDate"
-                      type="text"
+                      type="date"
                       value={date}
                       onChange={(e) => setDate(e.target.value)}
-                      placeholder="e.g. Jan 05, 2027"
-                      className="w-full min-h-[42px] rounded-lg border border-white/[0.1] bg-[#090a0c] px-3 text-sm text-white"
+                      onClick={(e) => {
+                        try {
+                          (e.currentTarget as HTMLInputElement & { showPicker?: () => void }).showPicker?.();
+                        } catch {
+                          // Fallback to browser default picker behavior
+                        }
+                      }}
+                      className="w-full min-h-[42px] rounded-lg border border-white/[0.1] bg-[#090a0c] px-3 text-sm text-white focus:border-[#e5b143] focus:outline-none cursor-pointer"
                     />
                   </div>
                   <div>
                     <label htmlFor="adminTime" className="block text-xs font-medium text-zinc-300 mb-1.5">Time</label>
                     <input
                       id="adminTime"
-                      type="text"
+                      type="time"
                       value={time}
                       onChange={(e) => setTime(e.target.value)}
-                      placeholder="e.g. 20:00 IST"
-                      className="w-full min-h-[42px] rounded-lg border border-white/[0.1] bg-[#090a0c] px-3 text-sm text-white"
+                      onClick={(e) => {
+                        try {
+                          (e.currentTarget as HTMLInputElement & { showPicker?: () => void }).showPicker?.();
+                        } catch {
+                          // Fallback to browser default picker behavior
+                        }
+                      }}
+                      className="w-full min-h-[42px] rounded-lg border border-white/[0.1] bg-[#090a0c] px-3 text-sm text-white focus:border-[#e5b143] focus:outline-none cursor-pointer"
                     />
                   </div>
                   <button
@@ -980,7 +1002,14 @@ export function AdminDashboardPage() {
                     <p className="mt-3 text-sm text-zinc-400">No deposit requests.</p>
                   ) : (
                     <div className="mt-4 space-y-4">
-                      {adminDeposits.map((dep) => (
+                      {adminDeposits.map((dep) => {
+                        const normalizedUtr = dep.utrNumber.trim().toLowerCase();
+                        const duplicateCount = normalizedUtr
+                          ? adminDeposits.filter(
+                              (other) => other.utrNumber.trim().toLowerCase() === normalizedUtr
+                            ).length
+                          : 0;
+                        return (
                         <div key={dep.id} className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-t border-white/[0.06] pt-3">
                           <div className="min-w-0">
                             <p className="text-sm font-medium text-white">
@@ -989,6 +1018,11 @@ export function AdminDashboardPage() {
                             <p className="text-xs font-mono text-zinc-400">
                               UTR: {dep.utrNumber} · {getStatusLabel(dep.status)}
                             </p>
+                            {duplicateCount > 1 && (
+                              <p className="mt-1 text-xs font-medium text-red-400">
+                                Warning: Duplicate UTR ({duplicateCount} requests)
+                              </p>
+                            )}
                             {dep.screenshotUrl && (
                               <button
                                 type="button"
@@ -1037,7 +1071,8 @@ export function AdminDashboardPage() {
                             </span>
                           )}
                         </div>
-                      ))}
+                        );
+                      })}
                     </div>
                   )}
                 </div>

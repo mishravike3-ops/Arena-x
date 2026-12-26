@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Eye, EyeOff, ArrowLeft } from 'lucide-react';
 import { usePlatform } from '../context/PlatformContext';
-import { ASSETS } from '../services/config';
+import { ASSETS, BRAND_LOGO_URL, BRAND_NAME } from '../services/config';
 import { AppImage } from '../components/AppImage';
 
 function GoogleIcon() {
@@ -91,8 +91,8 @@ export function SignupPage() {
       <div className="hidden lg:block lg:col-span-6 relative border-r border-white/[0.08] overflow-hidden">
         <AppImage
           src={ASSETS.bgmiCard}
-          alt="ELENA X competitive division"
-          fallbackTitle="ELENA X"
+          alt="Dosti Esports competitive division"
+          fallbackTitle="Dosti Esports"
           className="h-full w-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#090a0c] via-[#090a0c]/30 to-[#090a0c]/40" />
@@ -116,7 +116,16 @@ export function SignupPage() {
             <span>Back to Home</span>
           </Link>
 
-          <h1 className="mt-6 font-display text-4xl font-bold tracking-tight text-white">
+          <div className="mt-5 flex items-center gap-2.5">
+            <img
+              src={BRAND_LOGO_URL}
+              alt={`${BRAND_NAME} logo`}
+              className="h-10 w-10 rounded-lg object-cover border border-white/[0.08]"
+            />
+            <span className="font-display text-lg font-bold text-white">{BRAND_NAME}</span>
+          </div>
+
+          <h1 className="mt-4 font-display text-4xl font-bold tracking-tight text-white">
             Create Account
           </h1>
           <p className="mt-1.5 text-sm text-zinc-400">
