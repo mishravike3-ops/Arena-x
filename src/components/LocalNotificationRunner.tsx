@@ -10,14 +10,38 @@ import {
   requestLocalNotificationPermission,
   showBrowserNotification,
 } from '../lib/localNotifications';
+import {
+  isNativeAndroidApp,
+  scheduleNativeMatchReminder,
+  syncNativeDailyNotifications,
+} from '../lib/nativeNotifications';
 
 const AUTO_PROMPTED_KEY = 'dosti_notif_prompted_v1';
 
 export function LocalNotificationRunner() {
   const { currentUser, registrations, tournaments, notify } = usePlatform();
 
-  // Ask notification permission automatically once after login
+  // Schedule all 30 Hinglish notifications natively inside Android APK
   useEffect(() => {
+    if (!isNativeAndroidApp()) return;
+    void syncNativeDailyNotifications(isLocalNotifEnabled());
+  }, [currentUser]);
+
+  // Schedule native 15-minute reminders for booked upcoming matches on Android APK
+  useEffect(() => {
+    if (!isNativeAndroidApp() || !currentUser) return;
+    if (!(currentUser.notifications?.matchReminders ?? true)) return;
+    registrations.forEach((reg) => {
+      const match = tournaments.find((t) => t.id === reg.tournamentId);
+      if (match && match.status === 'upcoming') {
+        void scheduleNativeMatchReminder(match, reg.slotNumber);
+      }
+    });
+  }, [currentUser, registrations, tournaments]);
+
+  // Ask browser notification permission automatically once after login
+  useEffect(() => {
+    if (isNativeAndroidApp()) return;
     if (!currentUser) return;
     if (getBrowserNotificationPermission() !== 'default') return;
     try {
@@ -55,8 +79,8 @@ export function LocalNotificationRunner() {
         });
       }
 
-      // 2. 15-minute reminders for booked upcoming matches
-      if (currentUser && (currentUser.notifications?.matchReminders ?? true)) {
+      // 2. 15-minute reminders for booked upcoming matches (web fallback)
+      if (!isNativeAndroidApp() && currentUser && (currentUser.notifications?.matchReminders ?? true)) {
         const nowMs = Date.now();
         registrations.forEach((reg) => {
           const match = tournaments.find((t) => t.id === reg.tournamentId);
@@ -77,8 +101,8 @@ export function LocalNotificationRunner() {
         });
       }
 
-      // 3. Rotating fun Hinglish notification
-      if (canUseBrowser) {
+      // 3. Rotating fun Hinglish notification (web fallback)
+      if (!isNativeAndroidApp() && canUseBrowser) {
         const nextFun = pickNextFunNotification(new Date(), false);
         if (nextFun) {
           void showBrowserNotification(

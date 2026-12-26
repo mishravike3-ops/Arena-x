@@ -17,6 +17,7 @@ import {
   isLocalNotifEnabled,
   setLocalNotifEnabled,
 } from '../lib/localNotifications';
+import { syncNativeDailyNotifications } from '../lib/nativeNotifications';
 
 function ToggleRow({
   label,
@@ -105,6 +106,7 @@ export function SettingsPage() {
     const next = !funAlertsEnabled;
     setFunAlertsEnabled(next);
     setLocalNotifEnabled(next);
+    void syncNativeDailyNotifications(next);
     notify(next ? 'Daily gaming reminders turned on.' : 'Daily gaming reminders turned off.', 'info');
   };
 
