@@ -196,8 +196,8 @@ export function AdminDashboardPage() {
       if (perKillNum > 0) {
         customRules.push(
           killsOutsideTopPaid
-            ? `Kill bonus: ₹${perKillNum} per verified elimination.`
-            : `Kill bonus: ₹${perKillNum} per kill (Top ${paidRankCount} finishers only).`
+            ? `Kill bonus: ${perKillNum} Coins per verified elimination.`
+            : `Kill bonus: ${perKillNum} Coins per kill (Top ${paidRankCount} finishers only).`
         );
       }
       if (minLvNum > 0 || maxLvNum > 0) {
@@ -296,8 +296,8 @@ export function AdminDashboardPage() {
       totalPrize: rankPrize + killPrize,
       breakdownNote:
         rankNum > 0
-          ? `Rank #${rankNum} (₹${rankPrize}) + ${killsNum} kills (₹${killPrize})`
-          : `Unranked (₹0) + ${killsNum} kills (₹${killPrize})`,
+          ? `Rank #${rankNum} (${rankPrize} Coins) + ${killsNum} kills (${killPrize} Coins)`
+          : `Unranked (0 Coins) + ${killsNum} kills (${killPrize} Coins)`,
     };
   };
 
@@ -451,7 +451,7 @@ export function AdminDashboardPage() {
                     value: String(adminDeposits.filter((d) => d.status === 'pending').length),
                   },
                   {
-                    label: 'Pending Withdrawals',
+                    label: 'Pending Redeems',
                     value: String(adminWithdrawals.filter((w) => w.status === 'pending').length),
                   },
                 ].map((stat) => (
@@ -587,7 +587,7 @@ export function AdminDashboardPage() {
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-1 border-t border-white/[0.06]">
                   <div>
                     <label htmlFor="adminPerKill" className="block text-xs font-medium text-zinc-300 mb-1.5">
-                      Per Kill Prize (₹)
+                      Per Kill Prize (Coins)
                     </label>
                     <input
                       id="adminPerKill"
@@ -665,20 +665,20 @@ export function AdminDashboardPage() {
                         className="mt-0.5 h-4 w-4 rounded border-white/20 bg-[#090a0c] accent-[#e5b143]"
                       />
                       <span>
-                        Players ranked below Top {Math.max(1, Math.min(12, Math.floor(Number(paidRanks) || 1)))} still earn per-kill prize (unchecked = strictly ₹0 total)
+                        Players ranked below Top {Math.max(1, Math.min(12, Math.floor(Number(paidRanks) || 1)))} still earn per-kill prize (unchecked = strictly 0 Coins total)
                       </span>
                     </label>
                   </div>
 
                   <div>
                     <p className="text-xs font-medium text-zinc-300 mb-2">
-                      Rank Prize Breakdown (₹0 for everyone below Top {Math.max(1, Math.min(12, Math.floor(Number(paidRanks) || 1)))})
+                      Rank Prize Breakdown (0 Coins for everyone below Top {Math.max(1, Math.min(12, Math.floor(Number(paidRanks) || 1)))})
                     </p>
                     <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
                       {rankPrizes.map((amt, idx) => (
                         <div key={idx}>
                           <label htmlFor={`rankPrize-${idx}`} className="block text-[11px] text-zinc-400 mb-1">
-                            #{idx + 1} Prize (₹)
+                            #{idx + 1} Prize (Coins)
                           </label>
                           <input
                             id={`rankPrize-${idx}`}
@@ -804,7 +804,7 @@ export function AdminDashboardPage() {
                               <p>{t.title}</p>
                               <p className="text-[11px] font-normal text-zinc-400">
                                 {[
-                                  t.perKillPrize > 0 ? `₹${t.perKillPrize}/kill` : null,
+                                  t.perKillPrize > 0 ? `${t.perKillPrize} Coins/kill` : null,
                                   t.paidRanks ? `Top ${t.paidRanks} paid` : null,
                                   t.maxLevel ? `Max Lv ${t.maxLevel}` : null,
                                 ]
@@ -1078,9 +1078,9 @@ export function AdminDashboardPage() {
                 </div>
 
                 <div className="rounded-xl border border-white/[0.08] bg-[#111317] p-6">
-                  <h2 className="font-display text-2xl font-semibold text-white">Withdrawal Requests</h2>
+                  <h2 className="font-display text-2xl font-semibold text-white">Redeem Requests</h2>
                   {adminWithdrawals.length === 0 ? (
-                    <p className="mt-3 text-sm text-zinc-400">No withdrawal requests.</p>
+                    <p className="mt-3 text-sm text-zinc-400">No redeem requests.</p>
                   ) : (
                     <div className="mt-4 space-y-4">
                       {adminWithdrawals.map((wd) => (
@@ -1179,7 +1179,7 @@ export function AdminDashboardPage() {
                         <span>
                           Outside Top N Kills:{' '}
                           <span className="font-medium text-white">
-                            {selectedTournament.killsOutsideTopPaid === false ? '₹0 total' : 'Earned'}
+                            {selectedTournament.killsOutsideTopPaid === false ? '0 Coins total' : 'Earned'}
                           </span>
                         </span>
                       </div>
@@ -1202,7 +1202,7 @@ export function AdminDashboardPage() {
                           </span>
                         ))}
                         {paidCutoff > 0 && (
-                          <span className="font-mono text-zinc-500">#{paidCutoff + 1}+: ₹0 rank</span>
+                          <span className="font-mono text-zinc-500">#{paidCutoff + 1}+: 0 Coins rank</span>
                         )}
                       </div>
                     )}
@@ -1217,9 +1217,9 @@ export function AdminDashboardPage() {
                           <th className="py-3.5 px-5">Player / Team</th>
                           <th className="py-3.5 px-3 text-center">Rank</th>
                           <th className="py-3.5 px-3 text-center">Kills</th>
-                          <th className="py-3.5 px-3 text-right">Rank ₹</th>
-                          <th className="py-3.5 px-3 text-right">Kill ₹</th>
-                          <th className="py-3.5 px-3 text-right">Total ₹</th>
+                          <th className="py-3.5 px-3 text-right">Rank Coins</th>
+                          <th className="py-3.5 px-3 text-right">Kill Coins</th>
+                          <th className="py-3.5 px-3 text-right">Total Coins</th>
                           <th className="py-3.5 px-5 text-right">Action</th>
                         </tr>
                       </thead>
@@ -1452,7 +1452,7 @@ export function AdminDashboardPage() {
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="minDeposit" className="block text-xs font-medium text-zinc-300 mb-1.5">
-                      Min Deposit (INR)
+                      Min Deposit (Coins / ₹)
                     </label>
                     <input
                       id="minDeposit"
@@ -1465,7 +1465,7 @@ export function AdminDashboardPage() {
                   </div>
                   <div>
                     <label htmlFor="minWithdrawal" className="block text-xs font-medium text-zinc-300 mb-1.5">
-                      Min Withdrawal (INR)
+                      Min Redeem (Coins / ₹)
                     </label>
                     <input
                       id="minWithdrawal"

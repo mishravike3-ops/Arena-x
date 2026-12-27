@@ -6,6 +6,7 @@ import {
   getStatusColorClass,
   getStatusLabel,
 } from '../services/config';
+import { CoinAmount } from '../components/CoinBadge';
 
 type WalletView = 'overview' | 'deposit' | 'withdraw';
 type HistoryTab = 'all' | 'deposits' | 'withdrawals';
@@ -60,7 +61,7 @@ export function WalletPage() {
     setDepositError('');
     const value = Number(depositAmount);
     if (!Number.isFinite(value) || value < paymentSettings.minDeposit) {
-      setDepositError(`Minimum deposit is ₹${paymentSettings.minDeposit}.`);
+      setDepositError(`Minimum deposit is ${paymentSettings.minDeposit} Coins (₹${paymentSettings.minDeposit}).`);
       return;
     }
     if (utrNumber.trim().length < 6) {
@@ -92,11 +93,11 @@ export function WalletPage() {
     }
     const value = Number(withdrawAmount);
     if (!Number.isFinite(value) || value < paymentSettings.minWithdrawal) {
-      setWithdrawError(`Minimum withdrawal is ₹${paymentSettings.minWithdrawal}.`);
+      setWithdrawError(`Minimum redeem is ${paymentSettings.minWithdrawal} Coins (₹${paymentSettings.minWithdrawal}).`);
       return;
     }
     if (value > withdrawableBalance) {
-      setWithdrawError(`Max withdrawable is ${formatCurrency(withdrawableBalance)}.`);
+      setWithdrawError(`Max redeemable is ${formatCurrency(withdrawableBalance)}.`);
       return;
     }
     if (withdrawDestination.trim().length < 4) {
@@ -136,11 +137,11 @@ export function WalletPage() {
 
         <section className="mt-5 rounded-xl border border-white/[0.08] bg-[#111317] p-6 sm:p-7">
           <div className="flex items-center justify-between">
-            <h1 className="font-display text-2xl sm:text-3xl font-bold text-white">Deposit</h1>
+            <h1 className="font-display text-2xl sm:text-3xl font-bold text-white">Add Coins</h1>
             <ArrowDownLeft className="h-5 w-5 text-emerald-400" />
           </div>
           <p className="mt-1 text-xs text-zinc-400">
-            Min ₹{paymentSettings.minDeposit} · Balance adds after verification
+            Min {paymentSettings.minDeposit} Coins · 1 Coin = ₹1 · Credits after verification
           </p>
 
           <div className="mt-5 rounded-xl border border-white/[0.08] bg-[#090a0c] p-5 flex flex-col items-center text-center">
@@ -184,7 +185,7 @@ export function WalletPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label htmlFor="depositAmount" className="block text-xs font-medium text-zinc-300 mb-1.5">
-                  Amount (INR)
+                  Amount (Coins / ₹)
                 </label>
                 <input
                   id="depositAmount"
@@ -193,7 +194,7 @@ export function WalletPage() {
                   step="1"
                   value={depositAmount}
                   onChange={(e) => setDepositAmount(e.target.value)}
-                  placeholder={`Min ₹${paymentSettings.minDeposit}`}
+                  placeholder={`Min ${paymentSettings.minDeposit} Coins`}
                   className="w-full min-h-[44px] rounded-lg border border-white/[0.1] bg-[#090a0c] px-3.5 font-mono text-sm text-white placeholder:font-sans placeholder:text-zinc-500 focus:border-[#e5b143] focus:outline-none"
                 />
               </div>
@@ -266,32 +267,34 @@ export function WalletPage() {
 
         <section className="mt-5 rounded-xl border border-white/[0.08] bg-[#111317] p-6 sm:p-7">
           <div className="flex items-center justify-between">
-            <h1 className="font-display text-2xl sm:text-3xl font-bold text-white">Withdraw</h1>
+            <h1 className="font-display text-2xl sm:text-3xl font-bold text-white">Redeem Coins</h1>
             <ArrowUpRight className="h-5 w-5 text-[#e5b143]" />
           </div>
 
           <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-white/[0.08] bg-[#090a0c] px-4 py-3 text-xs">
             <div>
-              <p className="text-zinc-400">Withdrawable Winnings</p>
+              <p className="text-zinc-400">Redeemable Winnings</p>
               <p className={`mt-0.5 font-mono text-xl font-semibold tabular-nums ${withdrawableBalance > 0 ? 'text-emerald-400' : 'text-zinc-300'}`}>
-                {formatCurrency(withdrawableBalance)}
+                <CoinAmount amount={withdrawableBalance} compact={false} size="sm" showLabel />
               </p>
             </div>
             <div className="text-right">
-              <p className="text-zinc-500">Min Withdrawal</p>
-              <p className="mt-0.5 font-mono text-sm text-zinc-200">₹{paymentSettings.minWithdrawal}</p>
+              <p className="text-zinc-500">Min Redeem</p>
+              <p className="mt-0.5 font-mono text-sm text-zinc-200">
+                <CoinAmount amount={paymentSettings.minWithdrawal} size="xs" showLabel />
+              </p>
             </div>
           </div>
 
           <p className="mt-3 text-xs text-zinc-500">
-            Only match winnings can be withdrawn. Deposit balance is for match entry only.
+            1 Coin = ₹1. Only winning Coins can be redeemed. Deposit Coins are for match entry only.
           </p>
 
           {withdrawableBalance <= 0 && (
             <div className="mt-4 rounded-lg border border-amber-500/25 bg-amber-500/[0.06] px-4 py-3.5">
-              <p className="text-sm font-medium text-amber-300">No Withdrawable Amount</p>
+              <p className="text-sm font-medium text-amber-300">No Redeemable Coins</p>
               <p className="mt-1 text-xs text-zinc-400">
-                Winning balance is ₹0.00. Win a match to withdraw.
+                Winning balance is 0.00 Coins. Win a match to redeem.
               </p>
             </div>
           )}
@@ -299,7 +302,7 @@ export function WalletPage() {
           {withdrawableBalance > 0 && withdrawableBalance < paymentSettings.minWithdrawal && (
             <div className="mt-4 rounded-lg border border-white/[0.08] bg-[#090a0c] px-4 py-3">
               <p className="text-xs text-zinc-300">
-                Minimum withdrawal is ₹{paymentSettings.minWithdrawal}.
+                Minimum redeem is {paymentSettings.minWithdrawal} Coins (₹{paymentSettings.minWithdrawal}).
               </p>
             </div>
           )}
@@ -308,7 +311,7 @@ export function WalletPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label htmlFor="withdrawAmount" className="block text-xs font-medium text-zinc-300 mb-1.5">
-                  Amount (INR)
+                  Amount (Coins / ₹)
                 </label>
                 <input
                   id="withdrawAmount"
@@ -319,7 +322,7 @@ export function WalletPage() {
                   value={withdrawAmount}
                   onChange={(e) => setWithdrawAmount(e.target.value)}
                   disabled={!hasWithdrawableAmount}
-                  placeholder={hasWithdrawableAmount ? `Max ₹${withdrawableBalance}` : 'No winning balance'}
+                  placeholder={hasWithdrawableAmount ? `Max ${withdrawableBalance} Coins` : 'No winning Coins'}
                   className="w-full min-h-[44px] rounded-lg border border-white/[0.1] bg-[#090a0c] px-3.5 font-mono text-sm text-white placeholder:font-sans placeholder:text-zinc-500 focus:border-[#e5b143] focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed"
                 />
               </div>
@@ -370,9 +373,9 @@ export function WalletPage() {
                 ? 'Submitting...'
                 : !hasWithdrawableAmount
                   ? withdrawableBalance <= 0
-                    ? 'No Withdrawable Balance'
-                    : `Minimum ₹${paymentSettings.minWithdrawal} Required`
-                  : 'Submit Withdrawal'}
+                    ? 'No Redeemable Coins'
+                    : `Minimum ${paymentSettings.minWithdrawal} Coins Required`
+                  : 'Submit Redeem'}
             </button>
           </form>
         </section>
@@ -386,13 +389,19 @@ export function WalletPage() {
         Wallet
       </h1>
 
-      {/* Balance Card with Deposit & Withdraw Actions */}
+      {/* Balance Card with Deposit & Redeem Actions */}
       <section className="mt-6 rounded-xl border border-white/[0.08] bg-[#111317] p-6 sm:p-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
           <div className="lg:col-span-5">
-            <p className="text-xs font-medium text-zinc-400">Available Balance</p>
-            <p className="mt-1.5 font-mono text-4xl sm:text-5xl font-semibold text-[#e5b143] tabular-nums">
-              {formatCurrency(wallet.availableBalance)}
+            <p className="text-xs font-medium text-zinc-400">Available Coins</p>
+            <p className="mt-1.5 font-mono text-3xl sm:text-4xl font-semibold text-[#e5b143] tabular-nums">
+              <CoinAmount
+                amount={wallet.availableBalance}
+                compact={false}
+                size="lg"
+                showLabel
+                labelClassName="text-base font-sans font-medium text-zinc-400"
+              />
             </p>
             <div className="mt-5 grid grid-cols-2 gap-3 max-w-sm">
               <button
@@ -401,7 +410,7 @@ export function WalletPage() {
                 className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg bg-[#e5b143] px-4 text-sm font-semibold text-[#090a0c] hover:bg-[#f0c15a]"
               >
                 <ArrowDownLeft className="h-4 w-4" />
-                <span>Deposit</span>
+                <span>Add Coins</span>
               </button>
               <button
                 type="button"
@@ -409,30 +418,30 @@ export function WalletPage() {
                 className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg border border-white/[0.14] bg-[#1c2028] px-4 text-sm font-semibold text-white hover:border-[#e5b143]/50"
               >
                 <ArrowUpRight className="h-4 w-4 text-[#e5b143]" />
-                <span>Withdraw</span>
+                <span>Redeem</span>
               </button>
             </div>
           </div>
 
           <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-6 border-t lg:border-t-0 lg:border-l border-white/[0.08] pt-5 lg:pt-0 lg:pl-8">
             <div>
-              <p className="text-xs text-zinc-400">Deposit Balance</p>
+              <p className="text-xs text-zinc-400">Deposit Coins</p>
               <p className="mt-1 font-mono text-xl font-semibold text-white tabular-nums">
-                {formatCurrency(wallet.depositBalance)}
+                <CoinAmount amount={wallet.depositBalance} compact={false} size="sm" />
               </p>
               <p className="mt-0.5 text-[11px] text-zinc-500">Match entry only</p>
             </div>
             <div>
-              <p className="text-xs text-zinc-400">Winning Balance</p>
+              <p className="text-xs text-zinc-400">Winning Coins</p>
               <p className="mt-1 font-mono text-xl font-semibold text-emerald-400 tabular-nums">
-                {formatCurrency(withdrawableBalance)}
+                <CoinAmount amount={withdrawableBalance} compact={false} size="sm" />
               </p>
-              <p className="mt-0.5 text-[11px] text-emerald-400/80">Withdrawable</p>
+              <p className="mt-0.5 text-[11px] text-emerald-400/80">Redeemable</p>
             </div>
             <div>
-              <p className="text-xs text-zinc-400">Pending Withdraw</p>
+              <p className="text-xs text-zinc-400">Pending Redeem</p>
               <p className="mt-1 font-mono text-xl font-semibold text-zinc-200 tabular-nums">
-                {formatCurrency(effectivePending)}
+                <CoinAmount amount={effectivePending} compact={false} size="sm" />
               </p>
               <p className="mt-0.5 text-[11px] text-zinc-500">In review</p>
             </div>
@@ -448,7 +457,7 @@ export function WalletPage() {
             {([
               { id: 'all', label: 'All' },
               { id: 'deposits', label: 'Deposits' },
-              { id: 'withdrawals', label: 'Withdrawals' },
+              { id: 'withdrawals', label: 'Redeems' },
             ] as { id: HistoryTab; label: string }[]).map((tab) => (
               <button
                 key={tab.id}
@@ -483,7 +492,9 @@ export function WalletPage() {
                   <td className="py-3.5 px-5 font-mono text-xs text-zinc-300">{tx.referenceId}</td>
                   <td className="py-3.5 px-4 text-zinc-200">{tx.type.replace('_', ' ')} · {tx.method}</td>
                   <td className="py-3.5 px-4 font-mono text-xs text-zinc-400 tabular-nums">{tx.createdAt}</td>
-                  <td className="py-3.5 px-4 text-right font-mono text-white tabular-nums">{formatCurrency(tx.amount)}</td>
+                  <td className="py-3.5 px-4 text-right font-mono text-white tabular-nums">
+                    <CoinAmount amount={tx.amount} compact={false} size="xs" />
+                  </td>
                   <td className={`py-3.5 px-5 text-right text-xs font-medium ${getStatusColorClass(tx.status)}`}>
                     {getStatusLabel(tx.status)}
                   </td>
@@ -494,7 +505,9 @@ export function WalletPage() {
                   <td className="py-3.5 px-5 font-mono text-xs text-zinc-300">{dep.utrNumber}</td>
                   <td className="py-3.5 px-4 text-zinc-200">{dep.method}</td>
                   <td className="py-3.5 px-4 font-mono text-xs text-zinc-400 tabular-nums">{dep.createdAt}</td>
-                  <td className="py-3.5 px-4 text-right font-mono text-emerald-400 tabular-nums">{formatCurrency(dep.amount)}</td>
+                  <td className="py-3.5 px-4 text-right font-mono text-emerald-400 tabular-nums">
+                    <CoinAmount amount={dep.amount} compact={false} size="xs" />
+                  </td>
                   <td className={`py-3.5 px-5 text-right text-xs font-medium ${getStatusColorClass(dep.status)}`}>
                     {getStatusLabel(dep.status)}
                   </td>
@@ -505,7 +518,9 @@ export function WalletPage() {
                   <td className="py-3.5 px-5 font-mono text-xs text-zinc-300">{wd.id.slice(0, 10)}</td>
                   <td className="py-3.5 px-4 text-zinc-200">{wd.method} · {wd.destination}</td>
                   <td className="py-3.5 px-4 font-mono text-xs text-zinc-400 tabular-nums">{wd.requestedAt}</td>
-                  <td className="py-3.5 px-4 text-right font-mono text-white tabular-nums">{formatCurrency(wd.amount)}</td>
+                  <td className="py-3.5 px-4 text-right font-mono text-white tabular-nums">
+                    <CoinAmount amount={wd.amount} compact={false} size="xs" />
+                  </td>
                   <td className={`py-3.5 px-5 text-right text-xs font-medium ${getStatusColorClass(wd.status)}`}>
                     {getStatusLabel(wd.status)}
                   </td>

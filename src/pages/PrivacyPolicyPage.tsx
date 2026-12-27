@@ -34,7 +34,7 @@ export function PrivacyPolicyPage() {
         <section>
           <h2 className="font-display text-xl font-semibold text-white">2. How We Use Information</h2>
           <p className="mt-2 text-zinc-400">
-            Your information is used strictly to verify tournament entries, share room credentials with registered players, review deposit and withdrawal requests, calculate match results, and provide customer support. We do not sell or rent player data to third parties.
+            Your information is used strictly to verify tournament entries, share room credentials with registered players, review deposit and redeem requests, calculate match results, and provide customer support. We do not sell or rent player data to third parties.
           </p>
         </section>
 

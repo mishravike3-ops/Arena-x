@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Copy, Lock, Calendar, KeyRound, Clock } from 'lucide-react';
 import { usePlatform } from '../context/PlatformContext';
 import { NoticeBanner } from '../components/NoticeBanner';
+import { CoinAmount } from '../components/CoinBadge';
 import { getStatusColorClass, getStatusLabel } from '../services/config';
 import { getMatchCountdown } from '../lib/dateUtils';
 
@@ -206,7 +207,9 @@ export function MyMatchesPage() {
                       </div>
                       <div>
                         <p className="font-sans text-xs text-zinc-500">Prize</p>
-                        <p className="text-sm text-[#e5b143]">₹{registration.prizeWon ?? 0}</p>
+                        <p className="text-sm text-[#e5b143]">
+                          <CoinAmount amount={registration.prizeWon ?? 0} size="xs" />
+                        </p>
                       </div>
                     </div>
                   )}

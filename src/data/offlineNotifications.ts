@@ -74,8 +74,8 @@ export const OFFLINE_NOTIFICATIONS: OfflineNotificationTemplate[] = [
   },
   {
     id: 'm7',
-    title: 'Aaj withdraw nahi karna?',
-    body: 'Khel kar Winning Balance badhao bhai — subah se momentum banao!',
+    title: 'Aaj redeem nahi karna?',
+    body: 'Khel kar Winning Coins badhao bhai — subah se momentum banao!',
     slot: 'morning',
     preferredHour: 11,
     preferredMinute: 30,
@@ -94,7 +94,7 @@ export const OFFLINE_NOTIFICATIONS: OfflineNotificationTemplate[] = [
   },
   {
     id: 'a2',
-    title: '₹5 / ₹10 wali lobby dekhi?',
+    title: '5 / 10 Coin wali lobby dekhi?',
     body: 'Chhota entry, bada maza — aaj ke saste tournaments check karo!',
     slot: 'afternoon',
     preferredHour: 13,

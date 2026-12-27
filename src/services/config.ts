@@ -80,8 +80,10 @@ export const ROOM_BANNER_PRESETS: RoomBannerPreset[] = [
   },
 ];
 
-export const CURRENCY_SYMBOL = '₹';
+export const CURRENCY_SYMBOL = '';
 export const CURRENCY_CODE = 'INR';
+export const COIN_LABEL = 'Coin';
+export const COIN_LABEL_PLURAL = 'Coins';
 
 export const BRAND_NAME = 'Dosti Esports';
 export const SUPPORT_EMAIL = 'dostiapp3@gmail.com';
@@ -94,7 +96,7 @@ export const DEFAULT_PAYMENT_SETTINGS: PaymentSettings = {
   qrImageUrl: '/assets/aistudio/IMG-20261222-WA0000_d74a365b.jpg',
   minDeposit: 50,
   minWithdrawal: 100,
-  note: 'Scan the QR code, complete the payment using any UPI app, and submit the UTR reference ID for verification.',
+  note: 'Scan the QR code, complete the payment using any UPI app (1 Coin = ₹1), and submit the UTR reference ID for verification.',
 };
 
 export const FIRESTORE_COLLECTIONS = {
@@ -111,18 +113,21 @@ export const FIRESTORE_COLLECTIONS = {
   settings: 'settings',
 } as const;
 
+export function formatCoinNumber(amount: number, showDecimals = false): string {
+  return amount.toLocaleString('en-IN', {
+    minimumFractionDigits: showDecimals ? 2 : 0,
+    maximumFractionDigits: showDecimals ? 2 : 0,
+  });
+}
+
 export function formatCurrency(amount: number): string {
-  return `${CURRENCY_SYMBOL}${amount.toLocaleString('en-IN', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  })}`;
+  const unit = amount === 1 ? COIN_LABEL : COIN_LABEL_PLURAL;
+  return `${formatCoinNumber(amount, true)} ${unit}`;
 }
 
 export function formatCurrencyCompact(amount: number): string {
-  return `${CURRENCY_SYMBOL}${amount.toLocaleString('en-IN', {
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 0,
-  })}`;
+  const unit = amount === 1 ? COIN_LABEL : COIN_LABEL_PLURAL;
+  return `${formatCoinNumber(amount, false)} ${unit}`;
 }
 
 export function getStatusLabel(status: string): string {

@@ -14,8 +14,9 @@ import { usePlatform } from '../context/PlatformContext';
 import {
   BRAND_LOGO_URL,
   BRAND_NAME,
-  formatCurrency,
+  formatCoinNumber,
 } from '../services/config';
+import { CoinIcon } from './CoinBadge';
 import { NotificationsMenu } from './NotificationsMenu';
 import { LocalNotificationRunner } from './LocalNotificationRunner';
 
@@ -91,8 +92,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   className="flex items-center gap-2 rounded-lg border border-white/[0.1] bg-[#111317] px-3 py-2 text-xs font-mono font-medium text-[#e5b143] tabular-nums hover:border-[#e5b143]/40 transition-colors whitespace-nowrap shrink-0"
                   aria-label="Open wallet"
                 >
-                  <Wallet className="h-3.5 w-3.5" />
-                  <span>{formatCurrency(wallet.availableBalance)}</span>
+                  <CoinIcon size="sm" />
+                  <span>{formatCoinNumber(wallet.availableBalance, false)}</span>
+                  <span className="font-sans text-[11px] text-zinc-400">
+                    {wallet.availableBalance === 1 ? 'Coin' : 'Coins'}
+                  </span>
                 </Link>
                 <NotificationsMenu />
                 <Link
@@ -137,8 +141,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 className="flex h-9 items-center gap-1.5 rounded-lg border border-white/[0.1] bg-[#111317] px-2.5 text-xs font-mono font-medium text-[#e5b143] tabular-nums whitespace-nowrap"
                 aria-label="Open wallet"
               >
-                <Wallet className="h-3.5 w-3.5" />
-                <span>{formatCurrency(wallet.availableBalance)}</span>
+                <CoinIcon size="xs" />
+                <span>{formatCoinNumber(wallet.availableBalance, false)}</span>
               </Link>
             ) : (
               <Link

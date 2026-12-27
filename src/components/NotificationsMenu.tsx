@@ -66,10 +66,10 @@ export function NotificationsMenu() {
         id: `wd_${wd.id}_${wd.status}`,
         title:
           wd.status === 'approved'
-            ? 'Withdrawal approved'
+            ? 'Redeem approved'
             : wd.status === 'rejected'
-              ? 'Withdrawal rejected'
-              : 'Withdrawal pending',
+              ? 'Redeem rejected'
+              : 'Redeem pending',
         detail: `${formatCurrencyCompact(wd.amount)} · ${wd.method}`,
         to: '/wallet',
         icon: 'wallet',

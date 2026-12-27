@@ -8,6 +8,7 @@ import {
   getStatusLabel,
 } from '../services/config';
 import { AppImage } from '../components/AppImage';
+import { CoinAmount } from '../components/CoinBadge';
 import { NoticeBanner } from '../components/NoticeBanner';
 
 export function TournamentDetailsPage() {
@@ -144,19 +145,19 @@ export function TournamentDetailsPage() {
               <div>
                 <p className="text-xs text-zinc-400">Prize Pool</p>
                 <p className="mt-1 font-mono text-2xl font-semibold text-[#e5b143] tabular-nums">
-                  {formatCurrencyCompact(tournament.prizePool)}
+                  <CoinAmount amount={tournament.prizePool} size="md" />
                 </p>
               </div>
               <div>
                 <p className="text-xs text-zinc-400">Entry Fee</p>
                 <p className="mt-1 font-mono text-2xl font-semibold text-white tabular-nums">
-                  {tournament.entryFee === 0 ? 'Free' : formatCurrencyCompact(tournament.entryFee)}
+                  {tournament.entryFee === 0 ? 'Free' : <CoinAmount amount={tournament.entryFee} size="md" />}
                 </p>
               </div>
               <div>
                 <p className="text-xs text-zinc-400">Per Kill Prize</p>
                 <p className="mt-1 font-mono text-2xl font-semibold text-emerald-400 tabular-nums">
-                  {formatCurrencyCompact(tournament.perKillPrize)}
+                  <CoinAmount amount={tournament.perKillPrize} size="md" />
                 </p>
               </div>
             </div>
@@ -176,7 +177,7 @@ export function TournamentDetailsPage() {
                   </p>
                   {tournament.paidRanks && tournament.paidRanks > 0 && (
                     <p className="mt-0.5 text-xs text-zinc-500">
-                      Rank #{tournament.paidRanks + 1}+ receive ₹0 rank prize.
+                      Rank #{tournament.paidRanks + 1}+ receive 0 Coins rank prize.
                     </p>
                   )}
                 </div>
@@ -236,7 +237,7 @@ export function TournamentDetailsPage() {
                       <tr key={tier.position}>
                         <td className="py-3.5 px-5 text-zinc-200">{tier.position}</td>
                         <td className="py-3.5 px-5 text-right font-mono font-medium text-[#e5b143] tabular-nums">
-                          {formatCurrencyCompact(tier.amount)}
+                          <CoinAmount amount={tier.amount} size="xs" showLabel />
                         </td>
                       </tr>
                     ))}
@@ -244,7 +245,10 @@ export function TournamentDetailsPage() {
                       <tr>
                         <td className="py-3.5 px-5 text-zinc-200">Per Kill Bonus</td>
                         <td className="py-3.5 px-5 text-right font-mono font-medium text-emerald-400 tabular-nums">
-                          {formatCurrencyCompact(tournament.perKillPrize)} / kill
+                          <span className="inline-flex items-center gap-1.5">
+                            <CoinAmount amount={tournament.perKillPrize} size="xs" />
+                            <span>/ kill</span>
+                          </span>
                         </td>
                       </tr>
                     )}
@@ -254,7 +258,7 @@ export function TournamentDetailsPage() {
                           Rank #{tournament.paidRanks + 1} &amp; Below
                         </td>
                         <td className="py-3.5 px-5 text-right font-mono text-zinc-500 tabular-nums">
-                          ₹0 rank prize
+                          0 Coins rank prize
                         </td>
                       </tr>
                     )}

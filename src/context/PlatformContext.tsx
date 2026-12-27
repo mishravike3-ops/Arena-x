@@ -940,11 +940,11 @@ export function PlatformProvider({ children }: { children: React.ReactNode }) {
     const effectivePending = Math.max(pendingTotal, wallet.pendingWithdrawals);
     const withdrawable = Math.max(0, wallet.winningBalance - effectivePending);
     if (withdrawable <= 0) {
-      notify('No winning amount available to withdraw.', 'error');
+      notify('No winning Coins available to redeem.', 'error');
       return false;
     }
     if (amount > withdrawable) {
-      notify('Only winning balance can be withdrawn.', 'error');
+      notify('Only winning Coins can be redeemed.', 'error');
       return false;
     }
     try {
@@ -960,10 +960,10 @@ export function PlatformProvider({ children }: { children: React.ReactNode }) {
         })
       );
       await loadUserRecords(authUser.uid);
-      notify('Withdrawal request submitted.', 'success');
+      notify('Redeem request submitted.', 'success');
       return true;
     } catch (error) {
-      notify(getReadableWriteError(error, 'Could not submit withdrawal request.'), 'error');
+      notify(getReadableWriteError(error, 'Could not submit redeem request.'), 'error');
       return false;
     }
   };
@@ -1259,7 +1259,7 @@ export function PlatformProvider({ children }: { children: React.ReactNode }) {
       setMatchResults((prev) => [entry, ...prev]);
       await Promise.all([loadAdminCollections(), loadUserRecords(authUser.uid), loadRecentWinners()]);
       notify(
-        entry.prizeAmount > 0 ? 'Result saved and winning balance credited.' : 'Result saved (₹0 prize).',
+        entry.prizeAmount > 0 ? 'Result saved and winning Coins credited.' : 'Result saved (0 Coins prize).',
         'success'
       );
       return true;
@@ -1612,7 +1612,7 @@ export function PlatformProvider({ children }: { children: React.ReactNode }) {
               status: 'completed',
               method: String(d.method ?? 'UPI'),
               referenceId: String(d.destination ?? withdrawalId).slice(0, 120),
-              notes: note.trim().slice(0, 120) || 'Withdrawal approved',
+              notes: note.trim().slice(0, 120) || 'Redeem approved',
               createdAt: serverTimestamp(),
               updatedAt: serverTimestamp(),
             });
@@ -1628,18 +1628,18 @@ export function PlatformProvider({ children }: { children: React.ReactNode }) {
 
       await Promise.all([loadAdminCollections(), loadUserRecords(authUser.uid)]);
       notify(
-        status === 'approved' ? 'Withdrawal approved and balance updated.' : 'Withdrawal rejected.',
+        status === 'approved' ? 'Redeem approved and balance updated.' : 'Redeem rejected.',
         'success'
       );
       return true;
     } catch (error) {
       const msg = error instanceof Error ? error.message : '';
       if (msg === 'INSUFFICIENT_WINNING_BALANCE') {
-        notify('Player does not have enough winning balance.', 'error');
+        notify('Player does not have enough winning Coins.', 'error');
       } else if (msg === 'ALREADY_REVIEWED') {
-        notify('This withdrawal has already been reviewed.', 'info');
+        notify('This redeem request has already been reviewed.', 'info');
       } else {
-        notify(getReadableWriteError(error, 'Could not update withdrawal.'), 'error');
+        notify(getReadableWriteError(error, 'Could not update redeem request.'), 'error');
       }
       return false;
     }

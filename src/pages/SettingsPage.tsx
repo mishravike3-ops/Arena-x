@@ -252,7 +252,7 @@ export function SettingsPage() {
           />
           <ToggleRow
             label="Wallet &amp; Payout Updates"
-            description="Deposit, prize &amp; withdrawal alerts."
+            description="Deposit, prize &amp; redeem alerts."
             checked={notifications.walletUpdates}
             onToggle={() => void handleToggleNotification('walletUpdates')}
           />

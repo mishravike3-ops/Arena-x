@@ -3,11 +3,11 @@ import { ArrowRight, ArrowUpRight, Trophy } from 'lucide-react';
 import { usePlatform } from '../context/PlatformContext';
 import {
   ASSETS,
-  formatCurrencyCompact,
   getStatusColorClass,
   getStatusLabel,
 } from '../services/config';
 import { AppImage } from '../components/AppImage';
+import { CoinAmount } from '../components/CoinBadge';
 import { TournamentCard } from '../components/TournamentCard';
 
 export function HomePage() {
@@ -44,7 +44,7 @@ export function HomePage() {
               Free Fire &amp; BGMI Tournaments.
             </h1>
             <p className="mt-4 max-w-md text-sm sm:text-base text-zinc-300 leading-relaxed">
-              Play. Win. Withdraw.
+              Play. Win. Redeem.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-4">
               <Link
@@ -97,7 +97,7 @@ export function HomePage() {
             <div>
               <p className="text-xs text-zinc-400">Active Prize Pool</p>
               <p className="mt-1 font-mono text-xl sm:text-2xl font-semibold text-[#e5b143] tabular-nums">
-                {formatCurrencyCompact(totalPrizePool)}
+                <CoinAmount amount={totalPrizePool} size="md" showLabel />
               </p>
             </div>
             <div>
@@ -126,8 +126,8 @@ export function HomePage() {
             {[
               {
                 step: '01',
-                title: 'Add Money',
-                text: 'Pay via UPI QR and submit your UTR to credit your wallet.',
+                title: 'Add Coins',
+                text: 'Pay via UPI QR and submit your UTR to credit Coins (1 Coin = ₹1).',
               },
               {
                 step: '02',
@@ -136,8 +136,8 @@ export function HomePage() {
               },
               {
                 step: '03',
-                title: 'Win & Withdraw',
-                text: 'Prize money lands in Winning Balance for instant withdrawal.',
+                title: 'Win & Redeem',
+                text: 'Winning Coins land in Winning Balance for instant redeem.',
               },
             ].map((item) => (
               <div
@@ -290,10 +290,10 @@ export function HomePage() {
                       {match.date} · {match.time}
                     </td>
                     <td className="py-4 px-4 text-right font-mono text-zinc-200 tabular-nums">
-                      {match.entryFee === 0 ? 'Free' : formatCurrencyCompact(match.entryFee)}
+                      {match.entryFee === 0 ? 'Free' : <CoinAmount amount={match.entryFee} size="xs" />}
                     </td>
                     <td className="py-4 px-4 text-right font-mono font-semibold text-[#e5b143] tabular-nums">
-                      {formatCurrencyCompact(match.prizePool)}
+                      <CoinAmount amount={match.prizePool} size="xs" />
                     </td>
                     <td className="py-4 px-4 text-right font-mono text-zinc-300 tabular-nums">
                       {match.bookedSlots}/{match.maxSlots}
@@ -342,7 +342,7 @@ export function HomePage() {
                         {winner.kills}
                       </td>
                       <td className="py-4 px-5 text-right font-mono font-semibold text-[#e5b143] tabular-nums">
-                        {formatCurrencyCompact(winner.prizeAmount)}
+                        <CoinAmount amount={winner.prizeAmount} size="xs" showLabel />
                       </td>
                     </tr>
                   ))}

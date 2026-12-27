@@ -46,9 +46,9 @@ export function TermsPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-xl font-semibold text-white">4. Wallet, Deposits &amp; Withdrawals</h2>
+          <h2 className="font-display text-xl font-semibold text-white">4. Wallet, Deposits &amp; Redeems</h2>
           <p className="mt-2 text-zinc-400">
-            Deposit balance can only be used for tournament entry fees and is not withdrawable. Only verified tournament winnings credited to your Winning Balance are eligible for withdrawal. All deposits and withdrawals are reviewed against valid UTR reference details and may be held or rejected if discrepancies are found.
+            All wallet balances and tournament prizes are displayed in {BRAND_NAME} Coins (1 Coin = ₹1). Deposit Coins can only be used for tournament entry fees and are not redeemable. Only verified tournament winnings credited to your Winning Coins balance are eligible for redeem. All deposits and redeem requests are reviewed against valid UTR reference details and may be held or rejected if discrepancies are found.
           </p>
         </section>
 

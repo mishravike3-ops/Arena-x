@@ -97,7 +97,7 @@ export function ContactUsPage() {
         <section className="pt-4 border-t border-white/[0.08]">
           <h2 className="font-display text-xl font-semibold text-white">When Reaching Out</h2>
           <p className="mt-2 text-zinc-400">
-            For deposit checks, refund requests, withdrawal updates, or match disputes, include your registered email, tournament name, and UTR reference number (if payment-related) so our team can respond quickly.
+            For deposit checks, refund requests, redeem updates, or match disputes, include your registered email, tournament name, and UTR reference number (if payment-related) so our team can respond quickly.
           </p>
         </section>
 

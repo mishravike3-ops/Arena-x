@@ -3,12 +3,13 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight, Clock, KeyRound } from 'lucide-react';
 import type { Tournament } from '../types/domain';
 import {
-  formatCurrencyCompact,
+  formatCoinNumber,
   getStatusColorClass,
   getStatusLabel,
 } from '../services/config';
 import { getMatchCountdown } from '../lib/dateUtils';
 import { AppImage } from './AppImage';
+import { CoinAmount, CoinIcon } from './CoinBadge';
 
 interface TournamentCardProps {
   tournament: Tournament;
@@ -89,14 +90,25 @@ export function TournamentCard({ tournament }: TournamentCardProps) {
         </p>
 
         {(tournament.perKillPrize > 0 || (tournament.paidRanks ?? 0) > 0 || (tournament.maxLevel ?? 0) > 0) && (
-          <p className="mt-1 text-[11px] text-zinc-500 tabular-nums">
-            {[
-              tournament.perKillPrize > 0 ? `${formatCurrencyCompact(tournament.perKillPrize)}/kill` : null,
-              tournament.paidRanks && tournament.paidRanks > 0 ? `Top ${tournament.paidRanks} paid` : null,
-              tournament.maxLevel && tournament.maxLevel > 0 ? `Max Lv ${tournament.maxLevel}` : null,
-            ]
-              .filter(Boolean)
-              .join(' · ')}
+          <p className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] text-zinc-500 tabular-nums">
+            {tournament.perKillPrize > 0 && (
+              <span className="inline-flex items-center gap-1">
+                <CoinIcon size="xs" className="!h-3 !w-3" />
+                <span>{formatCoinNumber(tournament.perKillPrize)}/kill</span>
+              </span>
+            )}
+            {tournament.perKillPrize > 0 && ((tournament.paidRanks ?? 0) > 0 || (tournament.maxLevel ?? 0) > 0) && (
+              <span aria-hidden="true">·</span>
+            )}
+            {tournament.paidRanks && tournament.paidRanks > 0 ? (
+              <span>Top {tournament.paidRanks} paid</span>
+            ) : null}
+            {tournament.paidRanks && tournament.paidRanks > 0 && tournament.maxLevel && tournament.maxLevel > 0 ? (
+              <span aria-hidden="true">·</span>
+            ) : null}
+            {tournament.maxLevel && tournament.maxLevel > 0 ? (
+              <span>Max Lv {tournament.maxLevel}</span>
+            ) : null}
           </p>
         )}
 
@@ -104,13 +116,17 @@ export function TournamentCard({ tournament }: TournamentCardProps) {
           <div>
             <p className="text-xs text-zinc-500">Prize Pool</p>
             <p className="mt-0.5 font-mono text-sm font-semibold text-[#e5b143] tabular-nums">
-              {formatCurrencyCompact(tournament.prizePool)}
+              <CoinAmount amount={tournament.prizePool} size="xs" />
             </p>
           </div>
           <div>
             <p className="text-xs text-zinc-500">Entry Fee</p>
             <p className="mt-0.5 font-mono text-sm font-medium text-zinc-100 tabular-nums">
-              {tournament.entryFee === 0 ? 'Free' : formatCurrencyCompact(tournament.entryFee)}
+              {tournament.entryFee === 0 ? (
+                'Free'
+              ) : (
+                <CoinAmount amount={tournament.entryFee} size="xs" />
+              )}
             </p>
           </div>
           <div className="text-right">
