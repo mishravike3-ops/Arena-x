@@ -34,7 +34,7 @@ import {
   FIRESTORE_COLLECTIONS,
 } from '../services/config';
 import {
-  INITIAL_ADMIN_EMAIL,
+  ADMIN_EMAILS,
   auth,
   db,
   getReadableAuthError,
@@ -495,7 +495,9 @@ export function PlatformProvider({ children }: { children: React.ReactNode }) {
 
   const ensureUserProfile = useCallback(async (user: User, fallbackName?: string): Promise<UserProfile> => {
     let userIsAdmin = Boolean(
-      user.email && user.email.toLowerCase() === INITIAL_ADMIN_EMAIL.toLowerCase() && user.emailVerified
+      user.email &&
+        user.emailVerified &&
+        ADMIN_EMAILS.includes(user.email.toLowerCase() as (typeof ADMIN_EMAILS)[number])
     );
     try {
       const adminMarker = await getDoc(doc(db, FIRESTORE_COLLECTIONS.admins, user.uid));
