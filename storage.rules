@@ -12,7 +12,7 @@ service firebase.storage {
         request.auth.token.email_verified == true &&
         request.auth.token.email.lower() in [
           'rakeshmishra67899@gmail.com',
-          'ganeshbhise004@gmail.com'
+          'bvitthal963@gmail.com'
         ]
       );
     }

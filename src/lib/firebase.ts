@@ -18,7 +18,7 @@ const firebaseConfig = {
 export const INITIAL_ADMIN_EMAIL = 'rakeshmishra67899@gmail.com';
 export const ADMIN_EMAILS = [
   'rakeshmishra67899@gmail.com',
-  'ganeshbhise004@gmail.com',
+  'bvitthal963@gmail.com',
 ] as const;
 
 export const app = initializeApp(firebaseConfig);
